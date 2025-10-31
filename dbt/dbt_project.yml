@@ -16,9 +16,14 @@ macro-paths: ["macros"]
 #     bigquery-trial2-py:
 #       +materialized: view
 
+# models:
+#   sourcedatamapping:
+#     bigquery-trial2:
+#       +materialized: view
+#     bigquery-trial2-py:
+#       +materialized: view
+
 models:
   sourcedatamapping:
-    bigquery-trial2:
-      +materialized: view
-    bigquery-trial2-py:
+    databricks-trial1:
       +materialized: view

@@ -22,5 +22,16 @@ bigquery_trial:
       location: US
       compute_region: us-central1
       gcs_bucket: trial2-dbt-py
+databricks_trial:
+  target: dev
+  outputs:
+    dev:
+      type: databricks
+      catalog: debi-ucatalog01
+      schema: dbt-trial1
+      host: adb-1255514078436250.10.azuredatabricks.net
+      http_path: /sql/1.0/warehouses/95453edab9abe123
+      threads: 1
+      token: "{{ env_var('DBT_DBX_ACCESS_TOKEN') }}"
 
 
