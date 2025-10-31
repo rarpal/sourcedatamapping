@@ -1,0 +1,14 @@
+ select 
+    userid,
+    email,
+    prefelm.key,
+    prefelm.name,
+    prefelm.description,
+    prefelm.type,
+    to_timestamp(prefelm.lastUpdated,'yyyy-MM-dd\'T\'HH:mm:ss.SSSSSSX') as lastUpdatedTS,
+    optelm.id,
+    optelm.value,
+    optelm.selected
+from stg_preferences
+lateral view explode(preferences) prefarr as prefelm
+lateral view explode(prefelm.options) optarr as optelm

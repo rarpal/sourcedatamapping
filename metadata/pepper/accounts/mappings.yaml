@@ -1,0 +1,436 @@
+source_id: '1'
+source_name: pepper
+source_entity: accounts
+source_format: parquet
+source_record_path: null
+source_data_location: '{source_uri}/{ingest_date}/Accounts.parquet'
+target_id: '1'
+target_schema: '{target_catalog}.pepper'
+target_entity: accounts
+target_format: deltatable
+target_action: overwrite
+target_data_location: null
+replace_by_predicate: false
+unmapped_fields: false
+fields:
+
+  - source:
+      id: 1
+      name: AccountID
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: AgreementKey
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: true
+
+  - source:
+      id: 1
+      name: AccruedContractInterest
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: AccruedInterestBalance
+      type: decimal
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 2
+      name: AccountStatus
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: AccountStatus
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 3
+      name: OriginatorAccountID
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: OriginationKey
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: true
+
+  - source:
+      id: 4
+      name: ArrearsBalance
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ArrearsBalance
+      type: decimal
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 5
+      name: AccruedNonContractInterest
+      expresion: ArrearsBalance - AccruedNonContractInterest
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ArrearsBalancePrincipal
+      type: decimal
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 6
+      name: NextCMSDueDate
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ContractualPaymentDueDate
+      type: datetime
+      max_length: null
+      format: yyyy-MM-dd'T'HH:mm:ss.SSSXXX
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 7
+      name: ReservoirAmount
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: CumulativeOverpaymentsLife
+      type: decimal
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 8
+      name: InitialMargin
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: InterestRate
+      type: Integer
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 9
+      name: GrossLoanAmount
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: LoanAdvanceAmt
+      type: decimal
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 10
+      name: GrossLoanAmount
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: LoanAmtCapitalised
+      type: decimal
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 11
+      name: ReversionDate
+      expresion: null
+      type: string
+      max_length: null
+      format: yyyy-MM-dd'T'HH:mm:ss.SSS
+      is_mandatory: true
+    target:
+      name: LoanInterestRevisionDate1
+      type: datetime
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 12
+      name: RedemptionDate
+      expresion: null
+      type: string
+      max_length: null
+      format: yyyy-MM-dd'T'HH:mm:ss.SSSXXX
+      is_mandatory: true
+    target:
+      name: MortgageLoanClosedDate
+      type: datetime
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 13
+      name: CapitalBalance
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: OutstandingPrincipalBalance
+      type: decimal
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 14
+      name: InstalmentFrequency
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: PaymentFrequency
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 15
+      name: PaymentMethod
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: PaymentMethod
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 16
+      name: ReversionaryMargin
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: RateAppliedPostErcEndDateRef
+      type: decimal
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 17
+      name: RegulationType
+      expresion: IF(RegulationType='Unregulated',0,1)
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: RegulatedProductFlag
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 18
+      name: CapitalBalance
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: CapitalBalance
+      type: integer
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 19
+      name: TotalCurrentBalance
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: TotalCurrentBalance
+      type: decimal
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 20
+      name: AccruedNonContractInterest
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ArrearsBalanceRevenue
+      type: decimal
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 21
+      name: CMS
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: MonthlyMortgagePayment
+      type: decimal
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 22
+      name: CapitalBalance
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ScheduledPrincipalBalance
+      type: decimal
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 23
+      name: RepaymentMethod
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: RepaymentMethod
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 24
+      name: ProductType
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ProductType
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 25
+      name: ProductName
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ProductName
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 26
+      name: AccruedContractInterest
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: AccruedContractInterest
+      type: decimal
+      max_length: null
+      is_nullable: false
+      is_key: false
+
+  - source:
+      id: 27
+      name: TermMonths
+      expresion: null
+      type: integer
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: LoanTerm
+      type: integer
+      max_length: null
+      is_nullable: false
+      is_key: false

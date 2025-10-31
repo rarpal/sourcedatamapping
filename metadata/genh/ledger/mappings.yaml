@@ -1,0 +1,239 @@
+source_id: '5'
+source_name: genh
+source_entity: ledger
+source_format: parquet
+source_record_path: null
+source_data_location: '{source_uri}/{ingest_date}/accounting_ledger_entries.parquet'
+target_id: '1'
+target_schema: '{target_catalog}.genh'
+target_entity: ledger
+target_format: deltatable
+target_action: overwrite
+target_data_location: null
+replace_by_predicate: false
+unmapped_fields: false
+fields:
+  - source:
+      id: 1
+      name: id
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: LedgerKey
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: true
+  - source:
+      id: 2
+      name: mortgage_reference_number
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: AgreementKey
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 3
+      name: ledger_id
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: LedgerId
+      type: string
+      max_length: 36
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 4
+      name: effective_date
+      expresion: null
+      type: string
+      max_length: null
+      format: yyyy-MM-dd
+      is_mandatory: false
+    target:
+      name: EffectiveDate
+      type: datetime
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 5
+      name: ledger_version
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: LedgerVersion
+      type: integer
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 6
+      name: transaction_id
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: TransactionKey
+      type: string
+      max_length: 36
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 7
+      name: transaction_description
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: TransactionDescription
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 8
+      name: external_reference
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: ExternalReference
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 9
+      name: remaining_loan_balance_amount
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: RemainingBalanceAmount
+      type: decimal
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 10
+      name: account
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: Account
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 11
+      name: debit_amount
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: DebitAmount
+      type: decimal
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 12
+      name: credit_amount
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: CreditAmount
+      type: decimal
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 14
+      name: created_at
+      expresion: null
+      type: string
+      max_length: null
+      format: yyyy-MM-dd HH:mm:ss.SSSSSSXXX
+      is_mandatory: false
+    target:
+      name: CreatedAt
+      type: datetime
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 15
+      name: updated_at
+      expresion: null
+      type: string
+      max_length: null
+      format: yyyy-MM-dd HH:mm:ss.SSSSSSXXX
+      is_mandatory: false
+    target:
+      name: UpdatedAt
+      type: datetime
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 16
+      name: deleted_flag
+      expresion: null
+      type: boolean
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: DeletedFlag
+      type: boolean
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 17
+      name: accounting_ledger_entries_data_table_version
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: AccountingLedgerEntiresDataTableVersion
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false

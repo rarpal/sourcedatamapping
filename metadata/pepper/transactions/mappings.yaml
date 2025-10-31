@@ -1,0 +1,155 @@
+source_id: '4'
+source_name: pepper
+source_entity: transactions
+source_format: parquet
+source_record_path: null
+source_data_location: '{source_uri}/{ingest_date}/Transactions.parquet'
+target_id: '1'
+target_schema: '{target_catalog}.pepper'
+target_entity: transactions
+target_format: deltatable
+target_action: overwrite
+target_data_location: null
+replace_by_predicate: false
+unmapped_fields: false
+fields:
+  - source:
+      id: 1
+      name: TransactionID
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: TransactionKey
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: true
+  - source:
+      id: 2
+      name: Amount
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: CreditAmount
+      type: decimal
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 3
+      name: Amount
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: DebitAmount
+      type: decimal
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 4
+      name: TransactionDate
+      expresion: null
+      type: string
+      max_length: null
+      format: yyyy-MM-dd'T'HH:mm:ss.SSS
+      is_mandatory: true
+    target:
+      name: EffectiveDate
+      type: datetime
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 5
+      name: IsCancelled
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: IsCancelled
+      type: boolean
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 6
+      name: PostedDate
+      expresion: null
+      type: string
+      max_length: null
+      format: yyyy-MM-dd'T'HH:mm:ss.SSS
+      is_mandatory: true
+    target:
+      name: PostedDate
+      type: datetime
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 7
+      name: Narrative
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: TransactionDescription
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 8
+      name: AccountID
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: AgreementKey
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 9
+      name: TransactionCode
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: TransactionCode
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 10
+      name: SubAccount
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: SubAccount
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false

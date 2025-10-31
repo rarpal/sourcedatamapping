@@ -1,0 +1,113 @@
+source_id: '3'
+source_name: pepper
+source_entity: properties
+source_format: parquet
+source_record_path: null
+source_data_location: '{source_uri}/{ingest_date}/Properties.parquet'
+target_id: '1'
+target_schema: '{target_catalog}.pepper'
+target_entity: properties
+target_format: deltatable
+target_action: overwrite
+target_data_location: null
+replace_by_predicate: false
+unmapped_fields: false
+fields:
+  - source:
+      id: 1
+      name: PropertyID
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: PropertyKey
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: true
+  - source:
+      id: 2
+      name: ResPropertyStyle
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ResPropertyStyle
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: false
+  - source:
+      id: 3
+      name: ResPropertyType
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ResPropertyType
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: false
+  - source:
+      id: 4
+      name: PropertyUsage
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: PropertyOccupancyType
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: false
+  - source:
+      id: 5
+      name: Street
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: AddressLine1
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: false
+  - source:
+      id: 6
+      name: Town
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: Town
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: false
+  - source:
+      id: 7
+      name: Postcode
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: Postcode
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: false

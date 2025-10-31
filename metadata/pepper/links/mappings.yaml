@@ -1,0 +1,57 @@
+source_id: '4'
+source_name: pepper
+source_entity: links
+source_format: parquet
+source_record_path: null
+source_data_location: '{source_uri}/{ingest_date}/Links.parquet'
+target_id: '4'
+target_schema: '{target_catalog}.pepper'
+target_entity: links
+target_format: deltatable
+target_action: overwrite
+target_data_location: null
+replace_by_predicate: false
+unmapped_fields: true
+fields:
+  - source:
+      id: 1
+      name: AccountID
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: AgreementKey
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: true
+  - source:
+      id: 2
+      name: ReferenceType
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ReferenceType
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: true
+  - source:
+      id: 3
+      name: ReferenceID
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ReferenceID
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: true

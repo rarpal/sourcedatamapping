@@ -1,0 +1,521 @@
+source_id: '1'
+source_name: apprivo
+source_entity: applicant
+source_format: parquet
+source_record_path: null
+source_data_location: '{source_uri}/{ingest_date}/RptApplicant.parquet'
+target_id: '1'
+target_schema: '{target_catalog}.apprivo'
+target_entity: applicant
+target_format: deltatable
+target_action: overwrite
+target_data_location: null
+replace_by_predicate: false
+unmapped_fields: false
+fields:
+  - source:
+      id: 1
+      name: Pk_ApplicantId
+      expresion: null
+      type: string
+      max_length: 36
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicantKey
+      type: string
+      max_length: 36
+      is_nullable: false
+      is_key: true
+  - source:
+      id: 2
+      name: Fk_ApplicationID
+      expresion: null
+      type: string
+      max_length: 36
+      format: null
+      is_mandatory: true
+    target:
+      name: OriginationKey
+      type: string
+      max_length: 36
+      is_nullable: false
+      is_key: false
+  - source:
+      id: 3
+      name: Applicant_FirstTimeBuyer
+      expresion: null
+      type: boolean
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: IsFirstTimeBuyer
+      type: boolean
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 4
+      name: Applicant_Nationality
+      expresion: null
+      type: integer
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: ApplicantNationalityRef
+      type: integer
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 5
+      name: Applicant_AddressPostCode
+      expresion: null
+      type: string
+      max_length: 8
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicantPostCode
+      type: string
+      max_length: 8
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 6
+      name: Applicant_ApplicantRelationshipDetails
+      expresion: null
+      type: integer
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: ApplicantRelationshipToPrimaryApplicantRef
+      type: integer
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 7
+      name: Applicant_ExistingLenderRelationship
+      expresion: null
+      type: boolean
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: IsNewCustomer
+      type: boolean
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 8
+      name: Employment_BasicGrossIncome
+      expresion: null
+      type: double
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: IncomeGross
+      type: decimal
+      decimal_precision: 2
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 9
+      name: Applicant_AddressCity
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicantCity
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 10
+      name: Applicant_AddressCountry
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicantCountryRef
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 11
+      name: Applicant_AddressLine1
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicantAddressLine1
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 12
+      name: Applicant_AddressLine2
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicantAddressLine2
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 13
+      name: Applicant_AddressLine3
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicantAddressLine3
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 14
+      name: Applicant_CorrespondenceAddressCity
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicantCorrespondenceCity
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 15
+      name: Applicant_CorrespondenceAddressLine1
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicantCorrespondenceAddressLine1
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 16
+      name: Applicant_CorrespondenceAddressLine2
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicantCorrespondenceAddressLine2
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 17
+      name: Applicant_CorrespondenceAddressLine3
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicantCorrespondenceAddressLine3
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 18
+      name: Applicant_CorrespondenceAddressPostCode
+      expresion: null
+      type: string
+      max_length: 8
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicantCorrespondencePostCode
+      type: string
+      max_length: 8
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 19
+      name: Applicant_CorrespondenceAddressCountry
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicantCorrespondenceCountryRef
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  #- source:
+  #    id: 20
+  #    name: Application_ApplicationType
+  #    expresion: null
+  #    type: string
+  #    max_length: null
+  #    format: null
+  #    is_mandatory: true
+  #  target:
+  #    name: ApplicantCategoryRef
+  #    type: string
+  #    max_length: null
+  #    is_nullable: true
+  #    is_key: false
+  - source:
+      id: 21
+      name: Applicant_DateOfBirth
+      expresion: null
+      type: timestamp
+      max_length: null
+      format: yyyy-MM-dd'T'HH:mm:ss.SSSXXX
+      is_mandatory: true
+    target:
+      name: ApplicantDateOfBirth
+      type: datetime
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 22
+      name: Applicant_EmploymentClass
+      expresion: null
+      type: integer
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicantEmploymentStatusRef
+      type: integer
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 23
+      name: CreditData_BankruptcyAndIVA
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicantIVAorBankrupt
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 24
+      name: Applicant_ResidentialStatus
+      expresion: null
+      type: integer
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicantResidentialStatus
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 25
+      name: Applicant_Gender
+      expresion: null
+      type: integer
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicantSex
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 26
+      name: Applicant_PhoneNumber
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: HomePhone
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 28
+      name: Applicant_MobileNumber
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: MobilePhone
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 29
+      name: Applicant_Email
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: PersonalEmail
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 30
+      name: Applicant_RetirementAge
+      expresion: null
+      type: integer
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: PlannedRetirement
+      type: integer
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 31
+      name: General_OtherCommunicationFormats
+      expresion: null
+      type: integer
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ServicingNoteOtherCommunicationFormatsRef
+      type: integer
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 32
+      name: Applicant_Title
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: Title
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 33
+      name: Applicant_Title
+      expresion: null
+      type: integer
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: TitleRef
+      type: integer
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 34
+      name: General_VulnerabilityOptions
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: VulnerabilitiesRef
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 35
+      name: General_CaptureVulnerability
+      expression: IF(General_CaptureVulnerability, 1, 0)
+      type: boolean
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: VulnerableCustomerFlag
+      type: boolean
+      max_length: null
+      decimal_precision: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 36
+      name: Applicant_WorkPhoneNumber
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: WorkPhone
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 37
+      name: Applicant_NINumber
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: NINumber
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false

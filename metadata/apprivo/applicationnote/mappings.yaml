@@ -1,0 +1,116 @@
+source_id: '2'
+source_name: apprivo
+source_entity: applicationnote
+source_format: parquet
+source_record_path: null
+source_data_location: '{source_uri}/{ingest_date}/RptApplicationNote.parquet'
+target_id: '2'
+target_schema: '{target_catalog}.apprivo'
+target_entity: applicationnote
+target_format: deltatable
+target_action: overwrite
+target_data_location: null
+replace_by_predicate: false
+unmapped_fields: false
+fields:
+  - source:
+      id: 1
+      name: Pk_ApplicationNoteId
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicationNoteKey
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: true
+  - source:
+      id: 2
+      name: Fk_ApplicationId
+      expression: null
+      type: string
+      max_length: 36
+      format: null
+      is_mandatory: false
+    target:
+      name: OriginationKey
+      type: string
+      max_length: 36
+      is_nullable: true
+      is_key: true
+  - source:
+      id: 3
+      name: ApplicationNote_Comment
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: Comment
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 4
+      name: ApplicationNote_ReminderDate
+      expression: null
+      type: timestamp
+      max_length: null
+      format: yyyy-MM-dd'T'HH:mm:ss.SSSXXX
+      is_mandatory: false
+    target:
+      name: ReminderDate
+      type: datetime
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 5
+      name: ApplicationNote_ReminderStatus
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: ReminderStatus
+      type: string
+      max_length: null
+      decimal_precision: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 6
+      name: ApplicationNote_Subject
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: Subjest
+      type: string
+      max_length: null
+      decimal_precision: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 7
+      name: ApplicationNote_Type
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: Type
+      type: string
+      max_length: null
+      decimal_precision: null
+      is_nullable: true
+      is_key: false

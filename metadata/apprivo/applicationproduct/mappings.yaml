@@ -1,0 +1,145 @@
+source_id: '3'
+source_name: apprivo
+source_entity: applicationproduct
+source_format: parquet
+source_record_path: null
+source_data_location: '{source_uri}/{ingest_date}/RptApplicationProduct.parquet'
+target_id: '3'
+target_schema: '{target_catalog}.apprivo'
+target_entity: applicationproduct
+target_format: deltatable
+target_action: overwrite
+target_data_location: null
+replace_by_predicate: false
+unmapped_fields: false
+fields:
+  - source:
+      id: 1
+      name: ProductName
+      expression: null
+      type: string
+      max_length: 35
+      format: null
+      is_mandatory: true
+    target:
+      name: ProductName
+      type: string
+      max_length: 35
+      is_nullable: false
+      is_key: true
+  - source:
+      id: 2
+      name: Fk_ApplicationId
+      expression: null
+      type: string
+      max_length: 36
+      format: null
+      is_mandatory: true
+    target:
+      name: OriginationKey
+      type: string
+      max_length: 36
+      is_nullable: false
+      is_key: true
+  - source:
+      id: 3
+      name: ProductFee
+      expression: null
+      type: double
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ProductFee
+      type: decimal
+      decimal_precision: 2
+      max_length: null
+      is_nullable: false
+      is_key: false
+  - source:
+      id: 4
+      name: InitialMonthlyRepayment
+      expression: null
+      type: double
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: MonthlyMortgagePayment
+      type: integer
+      max_length: null
+      is_nullable: false
+      is_key: false
+  - source:
+      id: 5
+      name: FixedTerm
+      expression: null
+      type: integer
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: LoanTerm
+      type: integer
+      max_length: null
+      is_nullable: false
+      is_key: false
+  - source:
+      id: 6
+      name: InitialRate
+      expression: replace(InitialRate, '%', '')
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: InterestRateFloor
+      type: decimal
+      decimal_precision: 2
+      max_length: null
+      is_nullable: false
+      is_key: false
+  - source:
+      id: 7
+      name: InitialRate
+      expression: replace(InitialRate, '%', '')
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: InterestRate
+      type: integer
+      max_length: null
+      is_nullable: false
+      is_key: false
+  - source:
+      id: 8
+      name: ProductAPR
+      expression: null
+      type: double
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: EffectiveInterestRate
+      type: decimal
+      decimal_precision: 2
+      max_length: null
+      is_nullable: false
+      is_key: false
+  - source:
+      id: 9
+      name: ProcurationFee
+      expression: null
+      type: double
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: BrokerFee
+      type: decimal
+      decimal_precision: 2
+      max_length: null
+      is_nullable: false
+      is_key: false

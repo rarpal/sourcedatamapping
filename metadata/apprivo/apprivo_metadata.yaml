@@ -1,0 +1,2 @@
+entities: ['applicant','application','applicationproduct','listitem', 'organisation', 'brokeruser','applicationnote']
+custom_entities: []

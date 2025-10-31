@@ -1,0 +1,24 @@
+name: sourcedatamapping
+version: 1.0.0
+profile: bigquery_trial
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+# models:
+#   sourcedatamapping:
+#     stage:
+#       +materialized: table
+#       +file_format: delta
+#     bigquery-trial2:
+#       +materialized: view
+#     bigquery-trial2-py:
+#       +materialized: view
+
+models:
+  sourcedatamapping:
+    bigquery-trial2:
+      +materialized: view
+    bigquery-trial2-py:
+      +materialized: view

@@ -1,0 +1,178 @@
+source_id: '2'
+source_name: pepper
+source_entity: customers
+source_format: parquet
+source_record_path: null
+source_data_location: '{source_uri}/{ingest_date}/Customers.parquet'
+target_id: '1'
+target_schema: '{target_catalog}.pepper'
+target_entity: customers
+target_format: deltatable
+target_action: overwrite
+target_data_location: null
+replace_by_predicate: false
+unmapped_fields: false
+fields:
+ - source:
+     id: 1
+     name: CustomerID
+     expression: null
+     type: string
+     max_length: null
+     format: null
+     is_mandatory: true
+   target:
+     name: CustomerKey
+     type: string
+     max_length: null
+     is_nullable: true
+     is_key: true
+ - source:
+     id: 2
+     name: DateOfBirth
+     expression: null
+     type: string
+     max_length: null
+     format: yyyy-MM-dd'T'HH:mm:ss.SSSXXX
+     is_mandatory: false
+   target:
+     name: ApplicantDateOfBirth
+     type: datetime
+     max_length: null
+     is_nullable: true
+     is_key: false
+
+ - source:
+     id: 3
+     name: EmploymentType
+     expression: null
+     type: string
+     max_length: null
+     format: null
+     is_mandatory: false
+   target:
+     name: ApplicantEmploymentStatus
+     type: string
+     max_length: null
+     is_nullable: true
+     is_key: false
+
+ - source:
+     id: 4
+     name: Postcode
+     expression: null
+     type: string
+     max_length: null
+     format: null
+     is_mandatory: false
+   target:
+     name: ApplicantPostcode
+     type: string
+     max_length: null
+     is_nullable: true
+     is_key: false
+
+ - source:
+     id: 5
+     name: EmploymentDescription
+     expression: null
+     type: string
+     max_length: null
+     format: null
+     is_mandatory: false
+   target:
+     name: ApplicantProfession
+     type: string
+     max_length: null
+     is_nullable: true
+     is_key: false
+
+ - source:
+     id: 6
+     name: BorrowerIncome
+     expression: null
+     type: string
+     max_length: null
+     format: null
+     is_mandatory: false
+   target:
+     name: IncomeGross
+     type: integer
+     max_length: null
+     is_nullable: true
+     is_key: false
+
+ - source:
+     id: 7
+     name: NationalInsuranceNo
+     expression: null
+     type: string
+     max_length: null
+     format: null
+     is_mandatory: false
+   target:
+     name: NINumber
+     type: string
+     max_length: null
+     is_nullable: true
+     is_key: false
+
+ - source:
+     id: 8
+     name: OriginatorCustomerID
+     expression: null
+     type: string
+     max_length: 36
+     format: null
+     is_mandatory: false
+   target:
+     name: ApplicantKey
+     type: string
+     max_length: 36
+     is_nullable: true
+     is_key: false
+
+ - source:
+     id: 9
+     name: Street
+     expression: null
+     type: string
+     max_length:
+     format: null
+     is_mandatory: false
+   target:
+     name: AddressLine1
+     type: string
+     max_length:
+     is_nullable: true
+     is_key: false
+
+ - source:
+     id: 10
+     name: Town
+     expression: null
+     type: string
+     max_length:
+     format: null
+     is_mandatory: false
+   target:
+     name: Town
+     type: string
+     max_length:
+     is_nullable: true
+     is_key: false
+
+ - source:
+     id: 11
+     name: Postcode
+     expression: null
+     type: string
+     max_length:
+     format: null
+     is_mandatory: false
+   target:
+     name: Postcode
+     type: string
+     max_length:
+     is_nullable: true
+     is_key: false

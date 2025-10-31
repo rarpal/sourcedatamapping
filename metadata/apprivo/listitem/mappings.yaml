@@ -1,0 +1,29 @@
+source_id: '4'
+source_name: apprivo
+source_entity: listitem
+source_format: parquet
+source_record_path: null
+source_data_location: '{source_uri}/{ingest_date}/RptListItem.parquet'
+target_id: '4'
+target_schema: '{target_catalog}.apprivo'
+target_entity: listitem
+target_format: deltatable
+target_action: overwrite
+target_data_location: null
+replace_by_predicate: false
+unmapped_fields: true
+fields:
+  - source:
+      id: 1
+      name: Pk_ListItemId
+      expression: null
+      type: integer
+      max_length: 100
+      format: null
+      is_mandatory: true
+    target:
+      name: ListItemKey
+      type: integer
+      max_length: 100
+      is_nullable: false
+      is_key: true

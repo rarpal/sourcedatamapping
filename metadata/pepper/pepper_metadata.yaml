@@ -1,0 +1,2 @@
+entities: ['accounts','complaints', 'customers','links','properties','transactions','valuations', 'vulnerabilitypersonsummary']
+custom_entities: []

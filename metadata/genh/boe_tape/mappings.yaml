@@ -1,0 +1,99 @@
+source_id: '6'
+source_name: genh
+source_entity: boe_tape
+source_format: parquet
+source_record_path: null
+source_data_location: '{source_uri}/{ingest_date}/boe.parquet'
+target_id: '1'
+target_schema: '{target_catalog}.genh'
+target_entity: boe_tape
+target_format: deltatable
+target_action: overwrite
+target_data_location: null
+replace_by_predicate: false
+unmapped_fields: false
+fields:
+  - source:
+      id: 1
+      name: AR3
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ApplicationKey
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: true
+  - source:
+      id: 2
+      name: AR3
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: AgreementKey
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: true
+  - source:
+      id: 3
+      name: AR5
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: Originator
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 4
+      name: AR7
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: ApplicantKey
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 5
+      name: AR8
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: PropertyKey
+      type: string
+      max_length: 36
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 6
+      name: AR15
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: false
+    target:
+      name: BorrowerType
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false

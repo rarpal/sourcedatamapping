@@ -1,0 +1,113 @@
+source_id: '5'
+source_name: pepper
+source_entity: valuations
+source_format: parquet
+source_record_path: null
+source_data_location: '{source_uri}/{ingest_date}/Valuations.parquet'
+target_id: '1'
+target_schema: '{target_catalog}.pepper'
+target_entity: valuations
+target_format: deltatable
+target_action: overwrite
+target_data_location: null
+replace_by_predicate: false
+unmapped_fields: false
+fields:
+  - source:
+      id: 1
+      name: ValuationID
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ValuationKey
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: false
+  - source:
+      id: 2
+      name: MV
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ValuationAmount
+      type: decimal
+      max_length: null
+      is_nullable: false
+      is_key: false
+  - source:
+      id: 3
+      name: ValuationDate
+      expresion: null
+      type: string
+      max_length: null
+      format: yyyy-MM-dd'T'HH:mm:ss.SSSXXX
+      is_mandatory: true
+    target:
+      name: ValuationDate
+      type: datetime
+      max_length: null
+      is_nullable: false
+      is_key: false
+  - source:
+      id: 4
+      name: AgentFirm
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ValuationProvider
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: false
+  - source:
+      id: 5
+      name: ValuationType
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: ValuationType
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: false
+  - source:
+      id: 6
+      name: AccountNo
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: AgreementKey
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 7
+      name: PropertyID
+      expresion: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: PropertyKey
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false

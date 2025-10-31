@@ -1,0 +1,87 @@
+source_id: '1'
+source_name: apprivo
+source_entity: brokeruser
+source_format: parquet
+source_record_path: null
+source_data_location: '{source_uri}/{ingest_date}/RptBrokerUser.parquet'
+target_id: '1'
+target_schema: '{target_catalog}.apprivo'
+target_entity: brokeruser
+target_format: deltatable
+target_action: overwrite
+target_data_location: null
+replace_by_predicate: false
+unmapped_fields: true
+fields: 
+  - source:
+      id: 1
+      name: Pk_BrokerUserId
+      expression: null
+      type: integer
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: BrokerUserKey
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: true
+  - source:
+      id: 2
+      name: FirstName
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: null
+    target:
+      name: BrokerFirstName
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+
+  - source:
+      id: 3
+      name: LastName
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: null
+    target:
+      name: BrokerLastName
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+
+  - source:
+      id: 4
+      name: Title
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: null
+    target:
+      name: BrokerTitle
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+  - source:
+      id: 5
+      name: Organisationid
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: null
+    target:
+      name: OrganisationKey
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false

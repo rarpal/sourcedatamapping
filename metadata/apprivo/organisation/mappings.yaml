@@ -1,0 +1,178 @@
+source_id: '1'
+source_name: apprivo
+source_entity: organisation
+source_format: parquet
+source_record_path: null
+source_data_location: '{source_uri}/{ingest_date}/RptOrganisation.parquet'
+target_id: '1'
+target_schema: '{target_catalog}.apprivo'
+target_entity: organisation
+target_format: deltatable
+target_action: overwrite
+target_data_location: null
+replace_by_predicate: false
+unmapped_fields: false
+fields:
+  - source:
+      id: 1
+      name: Pk_Organisationid
+      expression: null
+      type: integer
+      max_length: null
+      format: null
+      is_mandatory: true
+    target:
+      name: OrganisationKey
+      type: string
+      max_length: null
+      is_nullable: false
+      is_key: true
+  - source:
+      id: 1
+      name: OrganisationName
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: null
+    target:
+      name: OrganisationName
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+
+  - source:
+      id: 2
+      name: AuthorisationType
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: null
+    target:
+      name: Organisationfirmtype
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+
+  - source:
+      id: 3
+      name: FCANumber
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: null
+    target:
+      name: FCANumber
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+
+  - source:
+      id: 4
+      name: OrganisationName
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: null
+    target:
+      name: Club
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+
+  - source:
+      id: 5
+      name: OrganisationName
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: null
+    target:
+      name: Network
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+
+  - source:
+      id: 6
+      name: OrganisationType
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: null
+    target:
+      name: OrganisationType
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+
+  - source:
+      id: 7
+      name: ParentOrganisationId
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: null
+    target:
+      name: ParentOrganisationKey
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+
+  - source:
+      id: 8
+      name: CompanyFullName
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: null
+    target:
+      name: CompanyFullName
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+
+  - source:
+      id: 9
+      name: MortgageClubId
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: null
+    target:
+      name: MortgageClubKey
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false
+
+  - source:
+      id: 10
+      name: AuthorisationType
+      expression: null
+      type: string
+      max_length: null
+      format: null
+      is_mandatory: null
+    target:
+      name: AuthorisationType
+      type: string
+      max_length: null
+      is_nullable: true
+      is_key: false

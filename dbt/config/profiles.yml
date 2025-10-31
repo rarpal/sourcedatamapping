@@ -1,0 +1,26 @@
+local_spark:
+  target: dev # this is the default target
+  outputs:
+    dev:
+      type: spark
+      host: localhost
+      method: thrift
+      port: 10000
+      schema: hm_treasury
+      threads: 1
+bigquery_trial:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      project: dbt-trial-1
+      dataset: trial2
+       # dbt will create this dataset if it doesn't exist
+      threads: 1
+      keyfile: /home/rpali/PalProjects/sourcedatamapping/data/bigquery/keys/dbt-trial-1-4d9e9b8b5afd.json
+      location: US
+      compute_region: us-central1
+      gcs_bucket: trial2-dbt-py
+
+
