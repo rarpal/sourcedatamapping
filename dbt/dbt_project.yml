@@ -1,11 +1,16 @@
 name: sourcedatamapping
 version: 1.0.0
-profile: bigquery_trial
+profile: databricks_trial
 
 model-paths: ["models"]
 seed-paths: ["seeds"]
 macro-paths: ["macros"]
+test-paths: ["tests"]
+snapshot-paths: ["snapshots"]
 
+data_tests:
+  +store_failures: true
+  +schema: dq
 # models:
 #   sourcedatamapping:
 #     stage:
@@ -26,4 +31,7 @@ macro-paths: ["macros"]
 models:
   sourcedatamapping:
     databricks-trial1:
-      +materialized: view
+      staging:
+        +materialized: table
+      marts:
+        +materialized: view

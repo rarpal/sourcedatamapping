@@ -32,6 +32,13 @@ databricks_trial:
       host: adb-1255514078436250.10.azuredatabricks.net
       http_path: /sql/1.0/warehouses/95453edab9abe123
       threads: 1
-      token: "{{ env_var('DBT_DBX_ACCESS_TOKEN') }}"
-
+      token: dapic459b34500c836d98020345aab432d92
+    sit:
+      type: databricks
+      catalog: debi-ucatalog02
+      schema: dbt-trial2
+      host: adb-1255514078436250.10.azuredatabricks.net
+      http_path: /sql/1.0/warehouses/95453edab9abe123
+      threads: 1
+      token: dapic459b34500c836d98020345aab432d92
 

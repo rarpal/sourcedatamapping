@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: jaffle_shop
+    description: This is a replica of the Postgres database used by our app
+    database: debi-ucatalog01
+    schema: dbt-trial1
+    tables:
+      - name: jaffle_shop_customers
+        description: One record per customer.
+      - name: jaffle_shop_orders
+        description: One record per order. Includes cancelled and deleted orders.
+      - name: stripe_payments
+        description: One record per payment.
